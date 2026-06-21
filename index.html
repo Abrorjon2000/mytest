@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lug'at O'yini — So'z Kartochkalari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- DOWNLOAD BAR -->
+  <div id="download-bar">
+    <span class="dl-label">⬇ Yuklab olish:</span>
+    <button class="dl-btn" id="dl-html">index.html</button>
+    <button class="dl-btn" id="dl-css">style.css</button>
+    <button class="dl-btn" id="dl-js">app.js</button>
+  </div>
+
+  <!-- TOP NAV BAR -->
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-icon">✦</div>
+        <div class="logo-text">
+          <span class="logo-title">Lug'at O'yini</span>
+          <span class="logo-sub">O'zbek–Turk So'zlashuvi</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn" id="nav-home" data-view="subject-view">🏠 Bosh sahifa</button>
+        <button class="nav-btn" id="nav-admin">⚙ Sozlamalar</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="app-main">
+
+    <!-- VIEW 1: SUBJECT SELECTION -->
+    <section id="subject-view" class="view active-view">
+      <div class="view-inner">
+        <div class="hero-badge">📚 Fanlar Ro'yxati</div>
+        <h1 class="view-title">Qaysi fanni o'rganmoqchisiz?</h1>
+        <p class="view-sub">Mavzuni tanlang va so'z o'yinini boshlang</p>
+        <div class="subject-grid">
+          <button class="subject-card" data-subject="turk">
+            <div class="subject-icon">🇹🇷</div>
+            <div class="subject-name">Turk Tili</div>
+            <div class="subject-desc">O'zbek–Turk lug'at o'yini</div>
+            <div class="subject-arrow">→</div>
+          </button>
+          <button class="subject-card subject-card--locked" disabled>
+            <div class="subject-icon">🔒</div>
+            <div class="subject-name">Matematika</div>
+            <div class="subject-desc">Tez kunda...</div>
+          </button>
+          <button class="subject-card subject-card--locked" disabled>
+            <div class="subject-icon">🔒</div>
+            <div class="subject-name">Ingliz Tili</div>
+            <div class="subject-desc">Tez kunda...</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: SECTION SELECTION -->
+    <section id="section-view" class="view">
+      <div class="view-inner">
+        <button class="back-btn" data-back="subject-view">← Orqaga</button>
+        <div class="hero-badge">🇹🇷 Turk Tili</div>
+        <h1 class="view-title">Mashg'ulot turini tanlang</h1>
+        <p class="view-sub">Qaysi usulda so'z o'rganmoqchisiz?</p>
+        <div class="section-grid">
+          <button class="section-card" id="start-flashcard">
+            <div class="section-icon-wrap">
+              <div class="section-icon">🃏</div>
+            </div>
+            <div class="section-info">
+              <div class="section-name">Lug'at O'yini</div>
+              <div class="section-desc">3D kartochkalar bilan so'z yodlash</div>
+            </div>
+            <div class="section-tag">Mashhur</div>
+          </button>
+          <button class="section-card section-card--soon" disabled>
+            <div class="section-icon-wrap">
+              <div class="section-icon">📝</div>
+            </div>
+            <div class="section-info">
+              <div class="section-name">Testlar</div>
+              <div class="section-desc">Ko'p variantli savollar</div>
+            </div>
+            <div class="section-tag section-tag--soon">Tez kunda</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GAME VIEW -->
+    <section id="game-view" class="view">
+      <div class="view-inner view-inner--game">
+        <div class="game-topbar">
+          <button class="back-btn back-btn--game" data-back="section-view">← Chiqish</button>
+          <div class="student-badge">
+            <span class="student-label">O'quvchi</span>
+            <span class="student-num" id="student-counter">1</span>
+          </div>
+          <div class="word-counter-wrap">
+            <span id="word-progress-text">So'z 1 / 10</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="card-scene" id="card-scene">
+          <div class="card-3d" id="flashcard">
+            <div class="card-face card-front">
+              <div class="card-lang-badge card-lang-badge--uz">O'zbek</div>
+              <div class="card-word" id="card-word-front">—</div>
+              <div class="card-hint">Kartochkani bosing ↩</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-lang-badge card-lang-badge--tr">Turk</div>
+              <div class="card-word" id="card-word-back">—</div>
+              <div class="card-hint">✓ Tarjima</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-actions">
+          <button class="action-btn action-btn--next" id="btn-next-word">Keyingi so'z <span class="btn-arrow">→</span></button>
+          <button class="action-btn action-btn--student hidden" id="btn-next-student">Keyingi O'quvchi <span class="btn-arrow">➔</span></button>
+        </div>
+        <div class="dot-track" id="dot-track"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ADMIN PANEL -->
+    <section id="admin-view" class="view">
+      <div class="view-inner">
+        <button class="back-btn" data-back="subject-view">← Orqaga</button>
+        <div class="hero-badge">⚙ Admin Sozlamalari</div>
+        <h1 class="view-title">Tizim Sozlamalari</h1>
+        <p class="view-sub">Barcha o'zgarishlar avtomatik saqlanadi</p>
+        <div class="admin-card">
+          <div class="admin-section">
+            <label class="admin-label" for="csv-url-input">
+              <span class="admin-label-icon">🔗</span>
+              Google Sheets CSV Manzili (URL)
+            </label>
+            <div class="input-wrap">
+              <input type="url" id="csv-url-input" class="admin-input" placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv" />
+              <div class="input-hint">Google Sheets → Fayl → Yuklab olish → CSV formatida</div>
+            </div>
+          </div>
+          <div class="admin-section">
+            <label class="admin-label" for="words-per-student-input">
+              <span class="admin-label-icon">🔢</span>
+              Har bir o'quvchiga so'zlar soni
+            </label>
+            <div class="input-wrap">
+              <input type="number" id="words-per-student-input" class="admin-input admin-input--num" min="1" max="200" value="10" placeholder="10" />
+              <div class="input-hint">O'yin sessiyasida nechta so'z ko'rsatilsin</div>
+            </div>
+          </div>
+          <div class="admin-actions">
+            <button class="admin-save-btn" id="btn-save-settings">✓ Sozlamalarni Saqlash</button>
+            <button class="admin-fetch-btn" id="btn-fetch-test">↺ CSV ni Yuklash va Tekshirish</button>
+          </div>
+          <div class="admin-status" id="admin-status"></div>
+          <div class="admin-preview" id="admin-preview" style="display:none">
+            <div class="preview-title">📋 Yuklangan So'zlar (<span id="preview-count">0</span> ta)</div>
+            <div class="preview-table-wrap">
+              <table class="preview-table" id="preview-table">
+                <thead><tr><th>#</th><th>O'zbek</th><th>Turk</th></tr></thead>
+                <tbody id="preview-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <div id="loading-overlay" class="hidden">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Ma'lumotlar yuklanmoqda...</div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      function triggerDownload(filename, content, type) {
+        const blob = new Blob([content], { type: type || 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
+      }
+      document.getElementById('dl-html').addEventListener('click', function () {
+        fetch('index.html').then(r => r.text()).then(t => triggerDownload('index.html', t, 'text/html'));
+      });
+      document.getElementById('dl-css').addEventListener('click', function () {
+        fetch('style.css').then(r => r.text()).then(t => triggerDownload('style.css', t, 'text/css'));
+      });
+      document.getElementById('dl-js').addEventListener('click', function () {
+        fetch('app.js').then(r => r.text()).then(t => triggerDownload('app.js', t, 'application/javascript'));
+      });
+    })();
+  </script>
+</body>
+</html>
